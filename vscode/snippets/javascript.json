@@ -1,0 +1,64 @@
+{
+  "JavaScript Function": {
+    "prefix": "jsfunc",
+    "body": [
+      "/**",
+      " * ${1:Function description}",
+      " * @param {${2:type}} ${3:param} - ${4:Parameter description}",
+      " * @returns {${5:return_type}} ${6:Return description}",
+      " */",
+      "function ${7:functionName}(${3:param}) {",
+      "    ${8:// implementation}",
+      "}"
+    ],
+    "description": "JavaScript function with JSDoc"
+  },
+  "Arrow Function": {
+    "prefix": "arrow",
+    "body": [
+      "const ${1:name} = (${2:params}) => {",
+      "    ${3:// implementation}",
+      "}"
+    ],
+    "description": "Arrow function template"
+  },
+  "React Component": {
+    "prefix": "reactfc",
+    "body": [
+      "import React from 'react';",
+      "",
+      "const ${1:ComponentName} = (${2:props}) => {",
+      "    return (",
+      "        <div className=\"${1:component-name}\">",
+      "            ${3:/* content */}",
+      "        </div>",
+      "    );",
+      "};",
+      "",
+      "export default ${1:ComponentName};"
+    ],
+    "description": "React functional component"
+  },
+  "Async/Await": {
+    "prefix": "async",
+    "body": [
+      "const ${1:name} = async (${2:params}) => {",
+      "    try {",
+      "        ${3:const result = await ${4:operation}}",
+      "        return result;",
+      "    } catch (error) {",
+      "        console.error('${1:name} error:', error);",
+      "        throw error;",
+      "    }",
+      "}"
+    ],
+    "description": "Async/await pattern with error handling"
+  },
+  "Console Log": {
+    "prefix": "clg",
+    "body": [
+      "console.log('${1:message}', ${2:data});"
+    ],
+    "description": "Console log shortcut"
+  }
+}

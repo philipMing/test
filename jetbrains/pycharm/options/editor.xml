@@ -1,0 +1,17 @@
+<application>
+  <component name="EditorSettings">
+    <option name="USE_SOFT_WRAPS" value="MAIN_WINDOW" />
+    <option name="SHOW_WHITESPACES" value="SELECTION" />
+    <option name="SHOW_LINE_NUMBERS" value="true" />
+    <option name="EDITOR_FONT_SIZE" value="14" />
+    <option name="EDITOR_FONT_NAME" value="JetBrains Mono" />
+  </component>
+  <component name="CodeStyleSettingsManager">
+    <option name="PER_PROJECT_SETTINGS">
+      <value>
+        <option name="RIGHT_MARGIN" value="100" />
+        <option name="FORMATTER_TAGS_ENABLED" value="true" />
+      </value>
+    </option>
+  </component>
+</application>

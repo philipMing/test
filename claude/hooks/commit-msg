@@ -1,0 +1,40 @@
+#!/bin/bash
+# Commit Message Git Hook
+# Validates commit message format
+
+set -e
+
+COMMIT_MSG_FILE=$1
+COMMIT_MSG=$(cat "$COMMIT_MSG_FILE")
+
+echo "📝 Validating commit message..."
+
+# Check message length
+MSG_LENGTH=${#COMMIT_MSG}
+if [ $MSG_LENGTH -lt 10 ]; then
+    echo "❌ Commit message too short (minimum 10 characters)"
+    exit 1
+fi
+
+# Check for conventional commit format (optional but recommended)
+# Format: type(scope): description
+# Types: feat, fix, docs, style, refactor, test, chore, perf, ci, build, revert
+
+if echo "$COMMIT_MSG" | grep -qE '^(feat|fix|docs|style|refactor|test|chore|perf|ci|build|revert)(\(.+\))?: .+'; then
+    echo "✓ Commit message follows conventional commit format"
+else
+    echo "⚠️  Consider using conventional commit format:"
+    echo "   type(scope): description"
+    echo "   "
+    echo "   Types: feat, fix, docs, style, refactor, test, chore, perf, ci, build, revert"
+    echo "   "
+    echo "   Example: feat(auth): add user login endpoint"
+fi
+
+# Check for common issues
+if echo "$COMMIT_MSG" | grep -qiE '\b(fixes|resolves|closes)\s+#\d+'; then
+    echo "✓ Commit message references issue tracker"
+fi
+
+echo "✅ Commit message validation passed!"
+exit 0

@@ -1,0 +1,24 @@
+{
+  "sidebar": {
+    "position": "left",
+    "views": [
+      "explorer",
+      "search",
+      "scm",
+      "runAndDebug",
+      "extensions"
+    ]
+  },
+  "panel": {
+    "position": "bottom",
+    "views": [
+      "terminal",
+      "problems",
+      "output",
+      "debugConsole"
+    ]
+  },
+  "activityBar": {
+    "position": "left"
+  }
+}

@@ -1,0 +1,18 @@
+<application>
+  <component name="ClaudeCodeSettings">
+    <option name="enabled" value="true" />
+    <option name="model" value="claude-sonnet-4" />
+    <option name="autoReview" value="true" />
+    <option name="autoTestGeneration" value="true" />
+    <option name="codeStyleEnforcement" value="true" />
+    <option name="suggestRelatedFiles" value="true" />
+    <option name="chatHistoryEnabled" value="true" />
+    <option name="maxContextFiles" value="10" />
+    <option name="temperature" value="0.7" />
+  </component>
+  <component name="ClaudeCodePrompts">
+    <option name="codeReviewPrompt" value="Review this code for quality, security, and best practices." />
+    <option name="refactorPrompt" value="Suggest improvements for this code structure and readability." />
+    <option name="testPrompt" value="Generate comprehensive tests for this code." />
+  </component>
+</application>

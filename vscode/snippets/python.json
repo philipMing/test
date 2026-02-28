@@ -1,0 +1,52 @@
+{
+  "Python Class Template": {
+    "prefix": "pyclass",
+    "body": [
+      "class ${1:ClassName}:",
+      "    \"\"\"${2:Class description}\"\"\"",
+      "",
+      "    def __init__(self, ${3:args}):",
+      "        \"\"\"Initialize the class.\"\"\"",
+      "        ${4:self.args = args}",
+      "",
+      "    def ${5:method}(self):",
+      "        \"\"\"${6:Method description}\"\"\"",
+      "        ${7:pass}",
+      "",
+      "    def __str__(self):",
+      "        return f\"${1}(${3})\""
+    ],
+    "description": "Python class template with docstrings"
+  },
+  "Python Function Template": {
+    "prefix": "pyfunc",
+    "body": [
+      "def ${1:function_name}(${2:args}):",
+      "    \"\"\"${3:Function description}\"\"\"",
+      "    ${4:pass}",
+      "",
+      "",
+      "if __name__ == \"__main__\":",
+      "    ${1:function_name}()"
+    ],
+    "description": "Python function template with docstring"
+  },
+  "Python Test Function": {
+    "prefix": "pytest",
+    "body": [
+      "def test_${1:function_name}():",
+      "    \"\"\"Test ${1:function_name}.\"\"\"",
+      "    ${2:assert ${1:function_name}() == ${3:expected}}"
+    ],
+    "description": "Pytest test function template"
+  },
+  "Python Type Hint Function": {
+    "prefix": "pytyped",
+    "body": [
+      "def ${1:function_name}(${2:param}: ${3:type}) -> ${4:return_type}:",
+      "    \"\"\"${5:Function description}\"\"\"",
+      "    ${6:pass}"
+    ],
+    "description": "Python function with type hints"
+  }
+}

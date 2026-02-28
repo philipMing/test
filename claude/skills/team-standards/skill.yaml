@@ -1,0 +1,75 @@
+# Team Standards Skill Configuration
+# This skill enforces team coding standards and best practices
+
+name: team-standards
+version: 1.0.0
+description: Team coding standards and best practices enforcement
+
+# Hooks for automatic triggers
+hooks:
+  pre-commit:
+    enabled: true
+    actions:
+      - lint
+      - format-check
+      - type-check
+  
+  pre-push:
+    enabled: true
+    actions:
+      - test
+      - security-scan
+  
+  on-file-save:
+    enabled: true
+    actions:
+      - format
+      - lint-fix
+
+# Standards configuration
+standards:
+  code-style:
+    python:
+      formatter: black
+      linter: ruff
+      line-length: 100
+      target-version: py39
+    
+    javascript:
+      formatter: prettier
+      linter: eslint
+      line-length: 100
+    
+    typescript:
+      formatter: prettier
+      linter: eslint
+      line-length: 100
+  
+  documentation:
+    required-docstrings: true
+    docstring-style: google  # google, numpy, sphinx
+    require-type-hints: true
+  
+  testing:
+    minimum-coverage: 80
+    required-for-merge: true
+    test-framework: pytest
+
+# Quality gates
+quality-gates:
+  - name: linting
+    threshold: 0  # No linting errors allowed
+  
+  - name: test-coverage
+    threshold: 80  # Minimum 80% coverage
+  
+  - name: security-scan
+    threshold: 0  # No security issues allowed
+
+# Auto-fix settings
+auto-fix:
+  enabled: true
+  on-save: true
+  rules:
+    - format
+    - simple-lint

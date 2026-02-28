@@ -1,0 +1,16 @@
+<application>
+  <component name="Keymap">
+    <shortcut-map>
+      <shortcut action-id="$Copy" to-text="C" />
+      <shortcut action-id="$Cut" to-text="X" />
+      <shortcut action-id="$Paste" to-text="V" />
+      <shortcut action-id="$Find" to-text="F" />
+      <shortcut action-id="FindUsages" to-text="F" />
+      <shortcut action-id="GotoDeclaration" to-text="B" />
+      <shortcut action-id="SmartSelect" to-text="W" />
+      <shortcut action-id="CommentByLineComment" to-text="SLASH" />
+      <shortcut action-id="ReformatCode" to-text="ALT L" />
+      <shortcut action-id="OptimizeImports" to-text="CONTROL ALT O" />
+    </shortcut-map>
+  </component>
+</application>

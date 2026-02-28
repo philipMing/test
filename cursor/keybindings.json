@@ -1,0 +1,26 @@
+[
+  {
+    "key": "cmd+l",
+    "command": "cursor.ai.chat"
+  },
+  {
+    "key": "cmd+k",
+    "command": "cursor.ai.inlineChat"
+  },
+  {
+    "key": "cmd+i",
+    "command": "cursor.ai.generate"
+  },
+  {
+    "key": "cmd+shift+r",
+    "command": "cursor.ai.codeReview"
+  },
+  {
+    "key": "cmd+shift+e",
+    "command": "cursor.ai.explain"
+  },
+  {
+    "key": "cmd+shift+t",
+    "command": "cursor.ai.generateTests"
+  }
+]

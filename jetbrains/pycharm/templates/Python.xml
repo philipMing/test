@@ -1,0 +1,28 @@
+<templateSet group="Python">
+  <template name="pyclass" value="class $CLASS_NAME$:&#10;    &quot;&quot;&quot;$DOCSTRING$&quot;&quot;&#10;    &#10;    def __init__(self, $ARGS$):&#10;        &quot;&quot;&quot;Initialize the class.&quot;&quot;&quot;&#10;        $END$&#10;    &#10;    def $METHOD$(self):&#10;        &quot;&quot;&quot;$METHOD_DOC$&quot;&quot;&quot;&#10;        pass" description="Python class template" toReformat="true" useStaticImport="true">
+    <variable name="CLASS_NAME" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="DOCSTRING" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="ARGS" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="METHOD" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="METHOD_DOC" expression="" defaultValue="" alwaysStopAt="true" />
+    <context>
+      <option name="PYTHON" value="true" />
+    </context>
+  </template>
+  
+  <template name="pyfunc" value="def $FUNC_NAME$($ARGS$):&#10;    &quot;&quot;&quot;$DOCSTRING$&quot;&quot;&quot;&#10;    $END$" description="Python function template" toReformat="true" useStaticImport="true">
+    <variable name="FUNC_NAME" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="ARGS" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="DOCSTRING" expression="" defaultValue="" alwaysStopAt="true" />
+    <context>
+      <option name="PYTHON" value="true" />
+    </context>
+  </template>
+  
+  <template name="pytest" value="def test_$TEST_NAME$():&#10;    &quot;&quot;&quot;Test $TEST_NAME$.&quot;&quot;&quot;&#10;    $END$" description="Pytest test template" toReformat="true" useStaticImport="true">
+    <variable name="TEST_NAME" expression="" defaultValue="" alwaysStopAt="true" />
+    <context>
+      <option name="PYTHON" value="true" />
+    </context>
+  </template>
+</templateSet>

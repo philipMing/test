@@ -1,0 +1,37 @@
+{
+  "defaultLanguage": "zh-CN",
+  "supportedLanguages": ["zh-CN", "en-US", "ja-JP", "ko-KR"],
+  
+  "responses": {
+    "zh-CN": {
+      "greeting": "你好！我是 Claude，有什么可以帮你的吗？",
+      "goodbye": "再见！祝你工作顺利！",
+      "error": "抱歉，我遇到了一个问题。",
+      "success": "已完成！",
+      "confirm": "确定要执行此操作吗？"
+    },
+    "en-US": {
+      "greeting": "Hello! I'm Claude, how can I help you?",
+      "goodbye": "Goodbye! Have a great day!",
+      "error": "Sorry, I encountered an issue.",
+      "success": "Done!",
+      "confirm": "Are you sure you want to proceed?"
+    }
+  },
+  
+  "codeReview": {
+    "zh-CN": {
+      "positive": "这段代码写得很好！",
+      "suggestion": "建议改进：",
+      "critical": "需要修复的问题："
+    },
+    "en-US": {
+      "positive": "Great code!",
+      "suggestion": "Suggestions for improvement:",
+      "critical": "Critical issues to fix:"
+    }
+  },
+  
+  "autoDetect": true,
+  "fallbackLanguage": "en-US"
+}

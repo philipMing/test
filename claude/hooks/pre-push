@@ -1,0 +1,40 @@
+#!/bin/bash
+# Pre-push Git Hook
+# Runs tests and security checks before pushing
+
+set -e
+
+echo "🚀 Running pre-push checks..."
+
+# Run tests
+echo "🧪 Running tests..."
+if [ -f "pytest.ini" ] || [ -f "pyproject.toml" ]; then
+    pytest --tb=short || {
+        echo "❌ Tests failed"
+        exit 1
+    }
+elif [ -f "package.json" ]; then
+    npm test || {
+        echo "❌ Tests failed"
+        exit 1
+    }
+else
+    echo "⚠️  No test configuration found, skipping tests"
+fi
+
+# Security scan (if available)
+echo "🔒 Running security scan..."
+if command -v bandit &> /dev/null; then
+    bandit -r . -ll || {
+        echo "⚠️  Security issues found (warning only)"
+    }
+fi
+
+if command -v npm &> /dev/null && [ -f "package.json" ]; then
+    npm audit --audit-level=high || {
+        echo "⚠️  npm audit found issues (warning only)"
+    }
+fi
+
+echo "✅ Pre-push checks passed!"
+exit 0

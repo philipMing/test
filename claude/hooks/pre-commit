@@ -1,0 +1,50 @@
+#!/bin/bash
+# Pre-commit Git Hook
+# Runs code quality checks before each commit
+
+set -e
+
+echo "🔍 Running pre-commit checks..."
+
+# Check for staged files
+FILES=$(git diff --cached --name-only --diff-filter=ACM | grep -E '\.(py|js|ts|jsx|tsx)$' || true)
+
+if [ -z "$FILES" ]; then
+    echo "✓ No relevant files staged"
+    exit 0
+fi
+
+# Python linting
+PY_FILES=$(echo "$FILES" | grep -E '\.py$' || true)
+if [ -n "$PY_FILES" ]; then
+    echo "🐍 Checking Python files..."
+    if command -v ruff &> /dev/null; then
+        ruff check $PY_FILES || {
+            echo "❌ Python linting failed"
+            exit 1
+        }
+    fi
+    
+    if command -v black &> /dev/null; then
+        black --check $PY_FILES || {
+            echo "❌ Python formatting check failed"
+            echo "💡 Run 'black $PY_FILES' to fix"
+            exit 1
+        }
+    fi
+fi
+
+# JavaScript/TypeScript linting
+JS_FILES=$(echo "$FILES" | grep -E '\.(js|ts|jsx|tsx)$' || true)
+if [ -n "$JS_FILES" ]; then
+    echo "📜 Checking JavaScript/TypeScript files..."
+    if [ -f "package.json" ]; then
+        npm run lint -- $JS_FILES || {
+            echo "❌ JavaScript linting failed"
+            exit 1
+        }
+    fi
+fi
+
+echo "✅ Pre-commit checks passed!"
+exit 0

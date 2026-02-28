@@ -1,0 +1,52 @@
+name: Claude Code Review
+
+on:
+  pull_request:
+    branches: [main, master, develop]
+    types: [opened, synchronize, reopened]
+
+jobs:
+  claude-review:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      
+      - name: Install Claude CLI
+        run: npm install -g @anthropic-ai/claude-code
+      
+      - name: Run Claude Code Review
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          claude --prompt "Review this PR for code quality, security, and best practices. Focus on:
+          1. Code style and consistency
+          2. Potential bugs and edge cases
+          3. Security vulnerabilities
+          4. Performance considerations
+          5. Test coverage
+          
+          Provide constructive feedback in a comment format."
+      
+      - name: Post Review Comment
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const review = process.env.CLAUDE_REVIEW;
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: review
+            });

@@ -1,0 +1,21 @@
+{
+  "cursor.ai.model": "claude-sonnet-4",
+  "cursor.ai.autoComplete": true,
+  "cursor.ai.inlineChat": true,
+  "cursor.ai.codeReview": true,
+  
+  "editor.formatOnSave": true,
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  
+  "cursor.rules.enabled": true,
+  "cursor.rules.autoApply": false,
+  
+  "chat.autoSaveContext": true,
+  "chat.suggestRelatedFiles": true,
+  
+  "diffEditor.renderSideBySide": true,
+  "diffEditor.ignoreTrimWhitespace": false
+}
